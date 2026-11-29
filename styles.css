@@ -238,14 +238,14 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
 .project-card { display: flex; min-width: 0; flex-direction: column; border-radius: 16px; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .project-card:hover { transform: translateY(-4px) scale(1.008); border-color: rgba(66, 138, 250, .4); box-shadow: 0 26px 65px rgba(0, 0, 0, .25), 0 0 28px rgba(45, 114, 228, .07); }
 .project-card[hidden] { display: none; }
-.project-art { position: relative; height: 210px; overflow: hidden; display: grid; place-items: center; border-bottom: 1px solid var(--line); }
+.project-art { position: relative; aspect-ratio: 16 / 9; min-height: 190px; overflow: hidden; display: grid; place-items: center; border-bottom: 1px solid var(--line); }
 .project-art::before { position: absolute; inset: 0; background-image: linear-gradient(rgba(179, 207, 240, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(179, 207, 240, .035) 1px, transparent 1px); background-size: 24px 24px; content: ""; pointer-events: none; z-index: 1; }
-.art-shot { background: #0c1628; }
-.art-shot::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 13, 24, .05) 35%, rgba(8, 13, 24, .65) 100%); content: ""; pointer-events: none; z-index: 1; }
+.art-shot { background: #09101d; }
+.art-shot::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 78%, rgba(8, 13, 24, .55) 100%); content: ""; pointer-events: none; z-index: 1; }
 .art-shot-light { background: #ffffff; }
-.art-shot-light::after { background: linear-gradient(180deg, transparent 60%, rgba(8, 13, 24, .55) 100%); }
-.project-shot { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .4s ease; }
-.project-shot-contain { object-fit: contain; object-position: center; padding: 18px 28px; }
+.art-shot-light::after { background: linear-gradient(180deg, transparent 78%, rgba(8, 13, 24, .35) 100%); }
+.project-shot { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; transition: transform .4s ease; }
+.project-shot-contain { object-fit: contain; object-position: center; padding: 14px 24px; }
 .project-card:hover .project-shot { transform: scale(1.03); }
 .art-shot .art-label { z-index: 2; color: rgba(242, 246, 255, .85); text-shadow: 0 1px 6px rgba(0, 0, 0, .65); }
 .project-links-group { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -478,7 +478,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
   .skills-grid { gap: 10px; }
   .skill-card { padding: 18px 15px; }
   .skill-heading { gap: 9px; }.skill-heading h3 { font-size: 14px; }.skill-icon { width: 35px; height: 35px; flex-basis: 35px; }
-  .project-art { height: 190px; }
+  .project-art { aspect-ratio: 16 / 9; }
 }
 @media (min-width: 821px) and (max-width: 1024px) {
   .hero-grid { grid-template-columns: 1.18fr .82fr; gap: 24px; }
@@ -544,7 +544,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
   .skills-grid { grid-template-columns: 1fr; gap: 10px; }
   .skill-card { min-height: 195px; padding: 19px; }
   .skill-heading { margin-bottom: 19px; }.skill-heading h3 { font-size: 15px; }
-  .project-art { height: 195px; }
+  .project-art { aspect-ratio: 16 / 9; }
   .projects-grid { grid-template-columns: 1fr; gap: 12px; }
   .project-content { padding: 17px 17px 15px; }
   .project-content > p { min-height: 0; }
@@ -582,7 +582,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
   .contact-form { padding: 15px; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
   .form-submit-row { align-items: flex-start; flex-direction: column; gap: 9px; }
-  .project-art { height: 180px; }
+  .project-art { aspect-ratio: 16 / 9; min-height: 170px; }
 }
 @media (max-width: 360px) {
   /* Removed duplicate about-grid single-col rules (already set at ≤390px) */
@@ -592,7 +592,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
   .deployed-watermark { width: 105px; height: 105px; right: -8px; bottom: -18px; opacity: .8; }
   .profile-links { grid-template-columns: 1fr; }
   .timezone-note { align-items: flex-start; flex-wrap: wrap; }
-  .project-art { height: 170px; }
+  .project-art { aspect-ratio: 16 / 9; min-height: 160px; }
   .project-content h3 { font-size: 15px; }
   .project-tags { gap: 4px; }
 }
