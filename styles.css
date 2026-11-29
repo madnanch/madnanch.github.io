@@ -9,14 +9,8 @@
   border-color: rgba(66, 138, 250, .35);
   background: linear-gradient(160deg, rgba(28, 60, 110, .18), rgba(15, 25, 41, .0));
 }
-.project-featured .project-art { height: 240px; }
 [data-theme="light"] .project-featured {
   background: linear-gradient(160deg, rgba(220, 234, 255, .55), rgba(255,255,255,0));
-}
-/* On wide screens the featured card spans the full width */
-@media (min-width: 821px) {
-  .project-featured { grid-column: span 2; }
-  .project-featured .project-art { height: 290px; }
 }
 
 :root {
@@ -476,7 +470,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
   .portrait-ring { width: min(330px, 39vw); }
   .visual-orbit { width: 355px; height: 355px; }
   .orbit-two { width: 360px; height: 360px; animation: orbit-pulse 4.5s ease-in-out infinite alternate; }
-  .badge-python { left: -2%; }.badge-stack { right: -1%; }.badge-build { right: -2%; }
+  .badge-python { left: 0; }.badge-stack { right: 0; }.badge-build { right: 0; }
   .about-grid { grid-template-columns: 1fr 1.12fr .85fr; grid-template-rows: minmax(245px, auto) minmax(225px, auto); gap: 11px; }
   .bento-card { padding: 18px; }
   .strength-list { gap: 6px; }
@@ -515,8 +509,8 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
   .hero { min-height: auto; padding-top: 48px; padding-bottom: 52px; }
   .hero-grid { grid-template-columns: 1fr; gap: 8px; }
   .hero-copy { padding-block: 0; }
-  .availability { margin-bottom: 24px; font-size: 9px; }
-  .hero-eyebrow { font-size: 8px; }
+  .availability { margin-bottom: 24px; font-size: 10px; }
+  .hero-eyebrow { font-size: 10px; }
   .hero h1 { font-size: clamp(32px, 8.6vw, 44px) !important; line-height: .95; }
   .hero h1 .hero-name-first { font-size: 1.12em; }
   .hero h1 .hero-name-last { font-size: .95em; white-space: normal; }
