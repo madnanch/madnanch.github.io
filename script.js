@@ -243,6 +243,218 @@ form.addEventListener("submit", async (event) => {
 // ─── Footer year ─────────────────────────────────────────────────────────────
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 
+// ─── Case Study Modal ────────────────────────────────────────────────────────
+const caseStudies = {
+  unitrisol: {
+    type: "WEB & DESKTOP SUITE",
+    status: "COMPLETED",
+    progress: false,
+    title: "Unitrisol Marketing Combo Pack",
+    summary: "Multi-channel marketing automation suite combining a live web platform with a desktop campaign dashboard for WhatsApp, SMS, email, and Google Maps business data collection.",
+    images: [
+      { src: "assets/projects/unitrisol-web.jpg", alt: "Unitrisol web landing page" },
+      { src: "assets/projects/unitrisol-app.jpg", alt: "Unitrisol desktop Campaign Dashboard" },
+    ],
+    challenge: "Small businesses and marketers often juggle separate tools for WhatsApp, SMS, email outreach, and lead discovery, leading to fragmented contact lists and manual tracking.",
+    solution: "Built a unified desktop campaign hub backed by local SQLite storage for CRM contacts, usage/package limits, and delivery logs, paired with an InsForge backend for licensing and web delivery at unitrisol.com.",
+    highlights: [
+      "Unified Campaign Dashboard tracking CRM contacts, total sent, and channel failures",
+      "Dedicated senders for WhatsApp, SMS, Email, and Google Maps Lead Generator",
+      "Usage & package limit monitoring with Enterprise license validation and light/dark mode",
+    ],
+    tags: ["JavaScript", "InsForge", "SQLite", "Automation", "Desktop & Web"],
+    liveUrl: "https://unitrisol.com",
+  },
+  jobiskills: {
+    type: "WEB PLATFORM · AI",
+    status: "IN PROGRESS",
+    progress: true,
+    title: "Jobi Skills",
+    summary: "AI-powered online learning and career development platform connecting students, trainers, and employers—launching soon at jobiskills.com.",
+    images: [
+      { src: "assets/projects/jobiskills.jpg", alt: "Jobi Skills platform brand logo", isLogo: true },
+    ],
+    challenge: "Learners often complete courses without clear pathways to practical assessment, verified credentials, or direct employer visibility.",
+    solution: "Designing an integrated platform that unifies skill-based courses, practical assignments, assessments, AI-powered learning tools, digital certifications, and the JobiZone talent pool and job marketplace.",
+    highlights: [
+      "Three-sided ecosystem connecting students, trainers, and employers",
+      "AI-powered learning tools, practical assignments, and skill assessments",
+      "Digital certifications integrated with the JobiZone talent pool & job marketplace",
+    ],
+    tags: ["AI Learning", "Job Marketplace", "JobiZone", "Certifications", "Full-Stack"],
+    note: "Launching soon at jobiskills.com",
+  },
+  freepropdf: {
+    type: "WEB APP",
+    status: "COMPLETED",
+    progress: false,
+    title: "Free Pro PDF Tools",
+    summary: "Browser-based PDF utility platform for fast, private document processing without uploading files to external servers.",
+    images: [
+      { src: "assets/projects/freepropdf.jpg", alt: "Free Pro PDF Tools live web interface" },
+    ],
+    challenge: "Many online PDF tools require slow server uploads, account sign-ups, or file-size paywalls for simple tasks like merging or splitting documents.",
+    solution: "Engineered a responsive browser-based interface at freepropdftools.com that handles document operations client-side so files stay private on the user's device.",
+    highlights: [
+      "100% browser-based processing with no cloud file uploads required",
+      "Clean tool workflows for merging, splitting, compressing, and converting PDFs",
+      "Responsive layout built for quick access on desktop and mobile browsers",
+    ],
+    tags: ["JavaScript", "HTML5", "CSS3", "Client-Side PDF", "Responsive UI"],
+    liveUrl: "https://freepropdftools.com",
+  },
+  testprep: {
+    type: "DESKTOP APP",
+    status: "COMPLETED",
+    progress: false,
+    title: "TestPrep Pro",
+    summary: "Desktop exam preparation and assessment application with structured question banks, mock tests, and progress analytics.",
+    images: [
+      { src: "assets/projects/testprep.jpg", alt: "TestPrep Pro desktop dashboard" },
+    ],
+    challenge: "Students preparing for competitive or academic exams need a distraction-free environment with structured mock tests and clear feedback on weak subjects.",
+    solution: "Developed a desktop assessment suite featuring a centralized dashboard, question bank management, timed practice/mock modes, import/export utilities, and visual performance tracking.",
+    highlights: [
+      "Dashboard displaying tests completed, average accuracy, and study time",
+      "Performance-over-time trend chart and Subject Mastery breakdown",
+      "Question Bank, Mock Tests, Taxonomy Admin, and Import/Export tools",
+    ],
+    tags: ["Python", "Desktop UI", "Assessment", "Analytics"],
+    note: "Desktop Application",
+  },
+  cloth: {
+    type: "DESKTOP APP",
+    status: "COMPLETED",
+    progress: false,
+    title: "Cloth Management System",
+    summary: "Retail point-of-sale, inventory tracking, billing, and customer management desktop software built for clothing stores.",
+    images: [],
+    challenge: "Local retail stores often rely on manual registers that make stock counts, customer balances, and daily sales reconciliation slow and error-prone.",
+    solution: "Built a Python Tkinter desktop application backed by a relational SQLite database to manage stock levels, generate customer bills, and summarize daily store activity.",
+    highlights: [
+      "Structured SQLite schema for products, stock quantities, invoices, and customers",
+      "Fast billing workflow paired with real-time inventory updates",
+      "Daily store overview for sales, orders, and stock monitoring",
+    ],
+    tags: ["Python", "Tkinter", "SQLite", "Retail POS"],
+    note: "Desktop Application",
+  },
+  unitasia: {
+    type: "DESKTOP · VIDEO",
+    status: "IN PROGRESS",
+    progress: true,
+    title: "Unitasia Screen Recorder & Video Editor",
+    summary: "Unified desktop studio under active development to combine smooth screen capture with built-in timeline video editing.",
+    images: [],
+    challenge: "Creators and educators frequently switch between separate recording and editing apps just to trim, annotate, and export quick tutorials.",
+    solution: "Architecting an all-in-one desktop workflow that captures screen sessions cleanly and feeds them directly into an integrated editing timeline.",
+    highlights: [
+      "Integrated screen capture and timeline editing in one desktop interface",
+      "Streamlined capture-to-export workflow for tutorials and demos",
+      "Currently under active development",
+    ],
+    tags: ["Screen Capture", "Video Editing", "Desktop"],
+    note: "Currently in development",
+  },
+};
+
+const caseModal = document.querySelector("#case-modal");
+const caseTitle = document.querySelector("#case-title");
+const caseType = document.querySelector("#case-type");
+const caseStatus = document.querySelector("#case-status");
+const caseSummary = document.querySelector("#case-summary");
+const caseMedia = document.querySelector("#case-media");
+const caseChallenge = document.querySelector("#case-challenge");
+const caseSolution = document.querySelector("#case-solution");
+const caseHighlights = document.querySelector("#case-highlights");
+const caseTags = document.querySelector("#case-tags");
+const caseCta = document.querySelector("#case-cta");
+let lastCaseTrigger = null;
+
+function openCaseModal(key, trigger) {
+  const data = caseStudies[key];
+  if (!data || !caseModal) return;
+  lastCaseTrigger = trigger || null;
+
+  caseType.textContent = data.type;
+  caseStatus.className = `project-status${data.progress ? " status-progress" : ""}`;
+  caseStatus.innerHTML = `<span class="${data.progress ? "progress-pulse" : "status-dot"}"></span> ${data.status}`;
+  caseTitle.textContent = data.title;
+  caseSummary.textContent = data.summary;
+  caseChallenge.textContent = data.challenge;
+  caseSolution.textContent = data.solution;
+
+  caseMedia.innerHTML = "";
+  caseMedia.className = `case-media${data.images.length > 1 ? " two-up" : ""}`;
+  caseMedia.hidden = data.images.length === 0;
+  data.images.forEach((img) => {
+    const el = document.createElement("img");
+    el.src = img.src;
+    el.alt = img.alt;
+    el.loading = "lazy";
+    if (img.isLogo) el.className = "case-logo";
+    caseMedia.appendChild(el);
+  });
+
+  caseHighlights.innerHTML = "";
+  data.highlights.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    caseHighlights.appendChild(li);
+  });
+
+  caseTags.innerHTML = "";
+  data.tags.forEach((tag) => {
+    const span = document.createElement("span");
+    span.textContent = tag;
+    caseTags.appendChild(span);
+  });
+
+  caseCta.innerHTML = "";
+  if (data.liveUrl) {
+    const a = document.createElement("a");
+    a.className = "button button-primary";
+    a.href = data.liveUrl;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.innerHTML = 'Visit Live Site <i data-lucide="arrow-up-right" aria-hidden="true"></i>';
+    caseCta.appendChild(a);
+  } else if (data.note) {
+    const span = document.createElement("span");
+    span.className = "project-note";
+    span.textContent = data.note;
+    caseCta.appendChild(span);
+  }
+
+  caseModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  if (window.lucide) window.lucide.createIcons();
+  caseModal.querySelector(".case-close").focus();
+}
+
+function closeCaseModal() {
+  if (!caseModal || caseModal.hidden) return;
+  caseModal.hidden = true;
+  document.body.style.overflow = "";
+  if (lastCaseTrigger) {
+    lastCaseTrigger.focus();
+    lastCaseTrigger = null;
+  }
+}
+
+document.querySelectorAll(".project-case-btn").forEach((btn) => {
+  btn.addEventListener("click", () => openCaseModal(btn.dataset.case, btn));
+});
+
+if (caseModal) {
+  caseModal.querySelectorAll("[data-close-modal]").forEach((el) => {
+    el.addEventListener("click", closeCaseModal);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeCaseModal();
+  });
+}
+
 // ─── Lucide Icons ────────────────────────────────────────────────────────────
 if (window.lucide) {
   window.lucide.createIcons();
